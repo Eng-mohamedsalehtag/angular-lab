@@ -1,0 +1,34 @@
+<h2>Home</h2>
+
+<div class="mb-3">
+  <input class="form-control mb-2" [(ngModel)]="newName" placeholder="Name" />
+  <input
+    class="form-control mb-2"
+    type="number"
+    [(ngModel)]="newAge"
+    placeholder="Age"
+  />
+  <input class="form-control mb-2" [(ngModel)]="newEmail" placeholder="Email" />
+
+  <button class="btn btn-primary" (click)="add()">Add User</button>
+</div>
+
+<table class="table table-bordered">
+  <thead>
+    <tr>
+      <th>ID</th>
+      <th>Name</th>
+      <th>Age</th>
+      <th>Email</th>
+    </tr>
+  </thead>
+
+  <tbody>
+    <tr *ngFor="let item of data$ | async">
+      <td>{{ item.id }}</td>
+      <td>{{ item.name }}</td>
+      <td>{{ item.age }}</td>
+      <td>{{ item.email }}</td>
+    </tr>
+  </tbody>
+</table>
